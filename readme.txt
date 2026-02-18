@@ -2,8 +2,8 @@
 Contributors: aikya, smshahriar, webfixlab
 Tags: product table, woocommerce product table, wc product table, products table, woocommerce table
 Requires at least: 4.9
-Tested up to: 6.9
-Stable tag: 7.5.6
+Tested up to: 6.9.1
+Stable tag: 8.0.0
 Requires PHP: 7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -108,20 +108,47 @@ Yes, just send your [request here](https://webfixlab.com/contact/).
 == Screenshots ==
 
 1. Product table
-2. Product table with variation selected
-3. Mobile view
-4. Edit product table complete view
-5. Cart section with proceed to checkout (PRO)
-6. Grouped products - Desktop and mobile view (PRO)
-7. Export settings and tables with Import (PRO)
+2. AJAX SKU search and category filter (PRO)
+3. Product table with variation selected
+4. Mobile view
+5. Edit product table complete view
+6. Cart section with proceed to checkout (PRO)
+7. Grouped products - Desktop and mobile view (PRO)
+8. Export settings and tables with Import (PRO)
 
 == Changelog ==
+
+= 8.0.0 2026-02-18 =
+
+**Multiple Products to Cart for WooCommerce**
+
+* Update - Query arguments set to use product *ids* fields now.
+* Update - Added two new hooks *mpc_table_filters* and *mpc_table_actions*
+* Update - Removed *mpc_table_header_content* hook
+* Update - New hook added to modify products query *mpc_modify_get_products*
+* Update - Added new HTML structure for header filters and actions
+* Update - More dynamic fixed table header and total price
+* Update - WP_Query results fields set to only IDs
+* Update - Frontend JS on doc load event
+* Fix - Fronent CSS conflict
+
+= 4.0.0 2026-02-18 =
+
+**Multiple Products to Cart for WooCommerce PRO**
+
+* Update - Category dropdown products count logic
+* Update - Removed count of non-empty childs parent category
+* Update - Single add to cart moved to front
+* Update - Auto select variation attributes
+* Update - AJAX search to include simple product SKU
+* Update - AJAX search field changed to text field
+* Fix - Category loader CSS
 
 = 7.5.6 2026-01-29 =
 
 **Multiple Products to Cart for WooCommerce**
 
-* Fix - Dynamic inlince CSS
+* Fix - Dynamic inline CSS
 * Update - Add to cart popup notice CSS
 * Fix - Minor CSS issues
 
