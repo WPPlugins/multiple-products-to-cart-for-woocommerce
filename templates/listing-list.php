@@ -14,15 +14,14 @@
 
 defined( 'ABSPATH' ) || exit;
 
-do_action( 'mpc_after_wrap' );
-
+do_action( 'mpc_before_wrap' );
 ?>
 <div class="woocommerce-page woocommerce mpc-container">
 	<?php do_action( 'mpc_before_table' ); ?>
-	<form class="mpc-cart" method="post" enctype="multipart/form-data" data-current_page="1">
+	<form class="mpc-cart" method="post" enctype="multipart/form-data">
 		<div class="mpc-table-header">
 			<?php do_action( 'mpc_table_header' ); ?>
-		</div>    
+		</div>
 		<?php mpc_display_table(); ?>
 		<input type="hidden" name="mpc_cart_data" value="">
 		<div class="mpc-table-footer">
@@ -33,5 +32,4 @@ do_action( 'mpc_after_wrap' );
 	<?php do_action( 'mpc_after_table' ); ?>
 </div>
 <?php
-
 do_action( 'mpc_after_wrap' );
