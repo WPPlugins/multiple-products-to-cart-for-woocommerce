@@ -56,11 +56,11 @@ if ( ! class_exists( 'MPC_Admin_New_Shortcode' ) ) {
 
 			self::setup_table();
 
-			$title = MPC_Core_Data::get_new_table()[0]['section'];
+			$title = empty( self::$cpt_id ) ? MPC_Core_Data::get_new_table()[0]['section'] : __( 'Edit Product Table', 'multiple-products-to-cart-for-woocommerce' );
 			?>
 			<div class="mpcdp_settings_section">
 				<div class="mpcdp_settings_section_title">
-					<?php echo ! empty( $title ) ? esc_html( $title ) : esc_html__( 'Edit Product Table', 'multiple-products-to-cart-for-woocommerce' ); ?>
+					<?php echo esc_html( $title ); ?>
 				</div>
 				<?php self::display_shotcode_section(); ?>
 				<?php self::render_fields(); ?>
@@ -188,6 +188,7 @@ if ( ! class_exists( 'MPC_Admin_New_Shortcode' ) ) {
 		 * @param array $field Field data.
 		 */
 		private static function render_half_width_field( $field ) {
+			self::pro_ribbon( $field );
 			?>
 			<div class="mpcdp_row row-<?php echo esc_attr( $field['key'] ); ?>">
 				<div class="mpcdp_settings_option_description col-md-6">
@@ -412,12 +413,31 @@ if ( ! class_exists( 'MPC_Admin_New_Shortcode' ) ) {
 					type="checkbox"
 					name="<?php echo esc_attr( $key ); ?>"
 					id="<?php echo esc_attr( $key ); ?>"
+					class="<?php echo isset( $field['pro'] ) && $field['pro'] && empty( self::$pro_state ) ? 'mpcex-disabled' : ''; ?>"
 					data-off-title="<?php echo esc_attr( $field['switch_text']['off'] ); ?>"
 					data-on-title="<?php echo esc_attr( $field['switch_text']['on'] ); ?>"
+					title="<?php echo isset( $field['pro_label'] ) ? esc_html( $field['pro_label'] ) : esc_html( $field['label'] ); ?>"
 					<?php echo 'true' === $value ? 'checked' : ''; ?>>
 			</div>
 			<?php
 			self::display_switch( $field, 'true' === $value );
+		}
+
+		/**
+		 * Settings field PRO ribbon
+		 *
+		 * @param array $field Field data.
+		 */
+		private static function pro_ribbon( $field ) {
+			// is pro field but has no pro plugin.
+			if ( ! isset( $field['pro'] ) || ! empty( self::$pro_state ) ) {
+				return;
+			}
+			?>
+			<div class="mpcdp_settings_option_ribbon mpcdp_settings_option_ribbon_new">
+				<?php echo esc_html__( 'PRO', 'multiple-products-to-cart-for-woocommerce' ); ?>
+			</div>
+			<?php
 		}
 
 		/**

@@ -65,9 +65,9 @@ if ( ! class_exists( 'MPC_Product_Data' ) ) {
 				'order'          => isset( $atts['order'] ) && ! empty( $atts['order'] ) ? strtoupper( $atts['order'] ) : 'DESC',
 				'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
 					array(
-						'key'      => '_stock_status',
-						'value'    => 'instock',
-						'complare' => '=',
+						'key'     => '_stock_status',
+						'value'   => 'instock',
+						'compare' => '=',
 					),
 					array(
 						'key'     => '_price',
@@ -92,13 +92,16 @@ if ( ! class_exists( 'MPC_Product_Data' ) ) {
 				$args['post__not_in'] = explode( ',', str_replace( ' ', '', $atts['skip_products'] ) );
 			}
 
-			$types = $atts['type'] ?? '';
-			$types = ! empty( $types ) && false === strpos( $types, 'all' ) ? explode( ',', str_replace( ' ', '', $types ) ) : array( 'simple', 'variable' );
+			// default product types.
+			$default_types = array( 'simple', 'variable' );
+
+			$types = isset( $atts['type'] ) && ! empty( $atts['type'] ) ? explode( ',', str_replace( ' ', '', $atts['type'] ) ) : $default_types;
+			$types = in_array( 'all', $types, true ) ? $default_types : array_intersect( $types, $default_types );
 
 			$args['tax_query'][] = array(
 				'taxonomy' => 'product_type',
 				'field'    => 'slug',
-				'terms'    => array_intersect( $types, array( 'simple', 'variable' ) ),
+				'terms'    => empty( $types ) ? $default_types : $types,
 			);
 
 			if ( isset( $atts['cats'] ) && ! empty( $atts['cats'] ) ) {
