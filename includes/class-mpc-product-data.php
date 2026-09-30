@@ -138,25 +138,26 @@ if ( ! class_exists( 'MPC_Product_Data' ) ) {
 		 *
 		 * @param string $price_html Product price html.
 		 * @return float
-		 */
+		*/
 		public static function extract_price_from_html( $price_html ) {
 			if ( empty( $price_html ) ) {
 				return 0.0;
 			}
 
-			$price_text = '';
-			if ( preg_match( '/<ins[^>]*>(.*?)<\/ins>/is', $price_html, $m ) ) {
-				$price_text = $m[1];
-			} elseif ( preg_match( '/<bdi[^>]*>(.*?)<\/bdi>/is', $price_html, $m ) ) {
-				$price_text = $m[1];
+			$price_html = str_replace( ' ', '', html_entity_decode( $price_html ) );
+			
+			$ds = preg_quote( wc_get_price_decimal_separator(), '/' ); // decimal separator.
+			$ts = preg_quote( wc_get_price_thousand_separator(), '/' ); // thousand separator.
+			if ( preg_match_all( '/[\d' . $ts . $ds . ']+/', $price_html, $matches ) ) {
+				$matches[0] = count( $matches[0] ) > 0 ? array_filter(
+					$matches[0],
+					function( $item ) {
+						return '.' !== $item && $item > 0;
+					}
+				) : array();
+				return count( $matches[0] ) > 0 ? min( $matches[0] ) : 0.0;
 			}
-			if ( empty( $price_text ) ) {
-				return 0.0;
-			}
-
-			$price_text = wp_strip_all_tags( $price_text );
-			$price_text = html_entity_decode( $price_text );
-			return (float) wc_format_decimal( $price_text, wc_get_price_decimals() );
+			return 0.0;
 		}
 
 		/**
